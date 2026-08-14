@@ -1,3 +1,4 @@
+//variables
 let xs = [];
 let ys = [];
 let vxs = [];
@@ -7,21 +8,27 @@ let rs = [];
 let gs = [];
 let bs = [];
 
+//setup crea el lienzo
 function setup() {
   createCanvas(400, 400);
 }
 
+//dibuja el fondo y las partículas
 function draw() {
   background(220);
 
+  //dibuja las partículas
   for (let i = 0; i < xs.length; i = i + 1) {
+    //dibuja la partícula
     fill(rs[i], gs[i], bs[i]);
     noStroke();
     circle(xs[i], ys[i], 12);
 
+    //mueve la partícula
     xs[i] = xs[i] + vxs[i];
     ys[i] = ys[i] + vys[i];
 
+    //disminuye la vida de la partícula
     vidas[i] = vidas[i] - 1;
   }
 
@@ -40,9 +47,11 @@ function draw() {
   }
 }
 
+//cuando se presiona el mouse
 function mousePressed() {
   // crear varias partículas en el clic
   for (let n = 0; n < 10; n = n + 1) {
+    //crear varias partículas en el clic
     xs.push(mouseX);
     ys.push(mouseY);
     vxs.push(random(-3, 3));
